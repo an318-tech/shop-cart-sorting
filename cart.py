@@ -1,3 +1,5 @@
+from sorting import bubble_sort_by_price
+
 class Cart:
     def __init__(self):
         # Пустой список для товаров
@@ -11,13 +13,19 @@ class Cart:
         """Считает общую сумму корзины"""
         return sum(item.price for item in self.items)
 
+    def get_sorted_items(self, ascending=True):
+        """Возвращает отсортированный список товаров с помощью bubble sort"""
+        return bubble_sort_by_price(self.items, ascending)
+
     def __len__(self):
         """Чтобы можно было писать len(cart) и получать количество товаров"""
         return len(self.items)
 
     def __str__(self):
-        if not self.items:
+        sorted_items = self.get_sorted_items(ascending=True)
+        if not sorted_items:
             return "Корзина пуста"
-        lines = [f"{p.name} — {p.price} ₽" for p in self.items]
-        total = self.total_price()
-        return "Корзина:\n" + "\n".join(lines) + f"\nИтого: {total} ₽"
+        lines = [f"{p.name} — {p.price} ₽" for p in sorted_items]
+        total = sum(item.price for item in sorted_items)
+        return "Корзина (отсортировано по цене):\n" + "\n".join(lines) + f"\nИтого: {total} ₽"
+
