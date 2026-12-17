@@ -9,6 +9,13 @@ class Cart:
         """Добавляет товар в корзину"""
         self.items.append(product)
 
+    def remove_product(self, name):
+        for i, p in enumerate(self.items):
+            if p.name == name:
+                self.items.pop(i)
+                return True
+        return False
+
     def total_price(self):
         """Считает общую сумму корзины"""
         return sum(item.price for item in self.items)
@@ -25,7 +32,10 @@ class Cart:
         sorted_items = self.get_sorted_items(ascending=True)
         if not sorted_items:
             return "Корзина пуста"
-        lines = [f"{p.name} — {p.price} ₽" for p in sorted_items]
+        lines = [
+            f"{p.name} | категория: {p.category} | вес: {p.weight} кг | цена: {p.price} ₽"
+            for p in sorted_items
+        ]
         total = sum(item.price for item in sorted_items)
         return "Корзина (отсортировано по цене):\n" + "\n".join(lines) + f"\nИтого: {total} ₽"
 
