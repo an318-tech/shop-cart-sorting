@@ -39,3 +39,34 @@ def insertion_sort(items, key=lambda x: x, reverse=False):
 
     return arr
 
+def quick_sort(items, key=lambda x: x, reverse=False):
+    arr = items[:]
+
+    # Базовый случай
+    if len(arr) <= 1:
+        return arr
+
+    # Опора
+    pivot = arr[0]
+    pivot_key = key(pivot)
+
+    lesser = []
+    greater = []
+
+    for item in arr[1:]:
+        item_key = key(item)
+        if item_key < pivot_key:
+            lesser.append(item)
+        else:
+            greater.append(item)
+
+    # Рекурсивно сортирую обе части
+    sorted_lesser = quick_sort(lesser, key=key)
+    sorted_greater = quick_sort(greater, key=key)
+
+    result = sorted_lesser + [pivot] + sorted_greater
+
+    if reverse:
+        result.reverse()
+
+    return result
