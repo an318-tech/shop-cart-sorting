@@ -2,23 +2,43 @@ from sorting import bubble_sort, insertion_sort, quick_sort, merge_sort
 
 class Cart:
     def __init__(self):
-        # Пустой список для товаров
         self.items = []
+        self.discount_percent = 0
+
+    def set_discount(self, percent):
+        """Устанавливает скидку в процентах (0–100)"""
+        if 0 <= percent <= 100:
+            self.discount_percent = percent
+        else:
+            raise ValueError("Скидка должна быть от 0 до 100.")
+
 
     def add_product(self, product):
         """Добавляет товар в корзину"""
         self.items.append(product)
 
-    def remove_product(self, name):
-        for i, p in enumerate(self.items):
-            if p.name == name:
+    def remove_product(self, identifier):
+        """
+        Удаляет товар из корзины.
+        identifier может быть либо названием (str), либо ID (int).
+        Возвращает True, если товар удалён, иначе False.
+        """
+        for i, item in enumerate(self.items):
+            # Если передали число — ищем по product_id
+            if isinstance(identifier, int) and item.product_id == identifier:
+                self.items.pop(i)
+                return True
+            # Если строку — ищем по name
+            elif isinstance(identifier, str) and item.name == identifier:
                 self.items.pop(i)
                 return True
         return False
 
+
     def total_price(self):
-        """Считает общую сумму корзины"""
-        return sum(item.price for item in self.items)
+        base = sum(item.price for item in self.items)
+        discount = base * (self.discount_percent / 100)
+        return base - discount
 
     def get_sorted_items(self, by="price", ascending=True, algorithm="bubble"):
 
