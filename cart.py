@@ -1,4 +1,4 @@
-from sorting import bubble_sort_by_price
+from sorting import bubble_sort
 
 class Cart:
     def __init__(self):
@@ -20,16 +20,25 @@ class Cart:
         """Считает общую сумму корзины"""
         return sum(item.price for item in self.items)
 
-    def get_sorted_items(self, ascending=True):
-        """Возвращает отсортированный список товаров с помощью bubble sort"""
-        return bubble_sort_by_price(self.items, ascending)
+    def get_sorted_items(self, by="price", ascending=True):
+        if by == "price":
+            key_func = lambda p: p.price
+        elif by == "weight":
+            key_func = lambda p: p.weight
+        elif by == "category":
+            key_func = lambda p: p.category
+        else:
+            raise ValueError("Неизвестный критерий сортировки. Допустимые: price, weight, category")
+
+        return bubble_sort(self.items, key=key_func, reverse=not ascending)
+
 
     def __len__(self):
         """Чтобы можно было писать len(cart) и получать количество товаров"""
         return len(self.items)
 
     def __str__(self):
-        sorted_items = self.get_sorted_items(ascending=True)
+        sorted_items = self.get_sorted_items(by="price", ascending=True)
         if not sorted_items:
             return "Корзина пуста"
         lines = [
@@ -38,4 +47,5 @@ class Cart:
         ]
         total = sum(item.price for item in sorted_items)
         return "Корзина (отсортировано по цене):\n" + "\n".join(lines) + f"\nИтого: {total} ₽"
+
 
