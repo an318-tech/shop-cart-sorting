@@ -70,3 +70,34 @@ def quick_sort(items, key=lambda x: x, reverse=False):
         result.reverse()
 
     return result
+
+def merge_sort(items, key=lambda x: x, reverse=False):
+    arr = items[:]
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid], key=key)
+    right = merge_sort(arr[mid:], key=key)
+
+    result = _merge(left, right, key=key)
+
+    if reverse:
+        result.reverse()
+    return result
+
+def _merge(left, right, key=lambda x: x):
+    i = j = 0
+    merged = []
+
+    while i < len(left) and j < len(right):
+        if key(left[i]) <= key(right[j]):
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged

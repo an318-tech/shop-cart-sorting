@@ -1,4 +1,4 @@
-from sorting import bubble_sort, insertion_sort, quick_sort
+from sorting import bubble_sort, insertion_sort, quick_sort, merge_sort
 
 class Cart:
     def __init__(self):
@@ -28,8 +28,10 @@ class Cart:
             sort_func = insertion_sort
         elif algorithm == "quick":
             sort_func = quick_sort
+        elif algorithm == "merge":
+            sort_func = merge_sort
         else:
-            raise ValueError("Неизвестный алгоритм. Допустимые: bubble, insertion, quick")
+            raise ValueError("Неизвестный алгоритм. Допустимые: bubble, insertion, quick, merge")
 
         # Выбираем ключ сортировки
         if by == "price":
