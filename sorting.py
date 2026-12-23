@@ -52,46 +52,37 @@ def quick_sort(items, key=lambda x: x, reverse=False):
 
     lesser = []
     greater = []
+    equal = []
 
     for item in arr[1:]:
         item_key = key(item)
-        if item_key < pivot_key:
+        if (item_key < pivot_key and not reverse) or (item_key > pivot_key and reverse):
             lesser.append(item)
+        elif item_key == pivot_key:
+            equal.append(item)
         else:
             greater.append(item)
+    return (quick_sort(lesser, key, reverse) + [pivot] + equal + quick_sort(greater, key, reverse))
 
-    # Рекурсивно сортирую обе части
-    sorted_lesser = quick_sort(lesser, key=key)
-    sorted_greater = quick_sort(greater, key=key)
-
-    result = sorted_lesser + [pivot] + sorted_greater
-
-    if reverse:
-        result.reverse()
-
-    return result
 
 def merge_sort(items, key=lambda x: x, reverse=False):
-    arr = items[:]
-    if len(arr) <= 1:
-        return arr
+    if len(items) <= 1:
+        return list(items)
 
-    mid = len(arr) // 2
-    left = merge_sort(arr[:mid], key=key)
-    right = merge_sort(arr[mid:], key=key)
+    mid = len(items) // 2
+    left = merge_sort(items[:mid], key, reverse)
+    right = merge_sort(items[mid:], key, reverse)
+    return _merge(left, right, key, reverse)
 
-    result = _merge(left, right, key=key)
 
-    if reverse:
-        result.reverse()
-    return result
-
-def _merge(left, right, key=lambda x: x):
+def _merge(left, right, key, reverse):
     i = j = 0
     merged = []
 
     while i < len(left) and j < len(right):
-        if key(left[i]) <= key(right[j]):
+        a, b = key(left[i]), key(right[j])
+        take_left = (b <= a) if reverse else (a <= b)
+        if take_left:
             merged.append(left[i])
             i += 1
         else:
