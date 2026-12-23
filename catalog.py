@@ -16,7 +16,7 @@ class Catalog:
                     if hasattr(p, key) and value is not None:
                         setattr(p, key, value)
                         changed = True
-                    return changed
+                return changed
         return False
 
     def get_all(self):
